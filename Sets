@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Set Theory Problems and Solutions</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+        }
+        .container {
+            width: 90%;
+            margin: auto;
+            overflow: hidden;
+            padding: 20px;
+        }
+        .question {
+            color: red;
+            font-weight: bold;
+            margin-top: 20px;
+        }
+        .answer {
+            color: blue;
+            font-weight: bold;
+            margin-left: 20px;
+        }
+        .language-switcher {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        .language-switcher button {
+            padding: 10px 20px;
+            font-size: 16px;
+            cursor: pointer;
+            border: 1px solid #ccc;
+            background-color: #f4f4f4;
+            margin: 0 5px;
+        }
+        .language-switcher button.active {
+            background-color: #007bff;
+            color: white;
+            border-color: #007bff;
+        }
+        .content {
+            display: none;
+        }
+        .content.active {
+            display: block;
+        }
+        footer {
+            text-align: center;
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 1px solid #ccc;
+            font-style: italic;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <div class="language-switcher">
+            <button id="btn-en" class="active" onclick="switchLanguage('en')">English</button>
+            <button id="btn-te" onclick="switchLanguage('te')">తెలుగు</button>
+        </div>
+
+        <div id="content-en" class="content active">
+            <p class="question">1. If A= {x:x is a factor of 12} and B= {x: x is a factor of 30}, then verify the relation n(A∪B) = n(A)+n(B)-n(A∩B).</p>
+            <div class="answer">
+                <p><strong>Solution:</strong></p>
+                <p>Given,<br>
+                A = {x : x is a factor of 12} = {1, 2, 3, 4, 6, 12}<br>
+                Therefore, n(A) = 6</p>
+                <p>B = {x : x is a factor of 30} = {1, 2, 3, 5, 6, 10, 15, 30}<br>
+                Therefore, n(B) = 8</p>
+                <p>A ∩ B = {1, 2, 3, 6}<br>
+                Therefore, n(A ∩ B) = 4</p>
+                <p>A ∪ B = {1, 2, 3, 4, 5, 6, 10, 12, 15, 30}<br>
+                Therefore, n(A ∪ B) = 10</p>
+                <p><strong>Verification:</strong><br>
+                The relation to verify is n(A∪B) = n(A) + n(B) - n(A∩B).<br>
+                LHS = n(A ∪ B) = 10<br>
+                RHS = n(A) + n(B) – n(A ∩ B) = 6 + 8 – 4 = 14 - 4 = 10<br>
+                Since LHS = RHS, the relation is verified.</p>
+            </div>
+
+            <p class="question">2. If A= {x:x is a multiple of 4, x≤50}, and B={x:x=6n, n<10, n∈Z}, then show that n(A-B) = n(A)-n(A∩B).</p>
+            <div class="answer">
+                <p><strong>Solution:</strong></p>
+                <p><em>(Note: Assuming 'n∈Z' is a typo and should be 'n∈N' for a finite set B)</em></p>
+                <p>Given,<br>
+                A = {x:x is a multiple of 4, x ≤ 50} = {4, 8, 12, 16, 20, 24, 28, 32, 36, 40, 44, 48}<br>
+                Therefore, n(A) = 12</p>
+                <p>B = {x : x = 6n, n < 10, n ∈ N} = {6(1), 6(2), ..., 6(9)} = {6, 12, 18, 24, 30, 36, 42, 48, 54}<br>
+                Therefore, n(B) = 9</p>
+                <p>A ∩ B (Common elements in A and B) = {12, 24, 36, 48}<br>
+                Therefore, n(A ∩ B) = 4</p>
+                <p>A - B (Elements in A but not in B) = {4, 8, 16, 20, 28, 32, 40, 44}<br>
+                Therefore, n(A - B) = 8</p>
+                <p><strong>To Show:</strong> n(A-B) = n(A) - n(A∩B)<br>
+                LHS = n(A - B) = 8<br>
+                RHS = n(A) – n(A ∩ B) = 12 – 4 = 8<br>
+                Since LHS = RHS, it is shown.</p>
+            </div>
+
+            <p class="question">3. If A= {x:x=n², -3&lt;n&lt;5, n∈Z} and B= {x:x=3n+1, -3≤n≤2, n∈Z}, then show that n(B-A) = n(B)-n(A∩B).</p>
+            <div class="answer">
+                <p><strong>Solution:</strong></p>
+                <p>Given,<br>
+                A = {x : x = n², -3 < n < 5, n ∈ Z}<br>
+                The integer values for n are -2, -1, 0, 1, 2, 3, 4.<br>
+                A = {(-2)², (-1)², 0², 1², 2², 3², 4²} = {4, 1, 0, 1, 4, 9, 16}.<br>
+                Writing unique elements, A = {0, 1, 4, 9, 16}.<br>
+                Therefore, n(A) = 5</p>
+                <p>B = {x : x = 3n+1, -3 ≤ n ≤ 2, n ∈ Z}<br>
+                The integer values for n are -3, -2, -1, 0, 1, 2.<br>
+                B = {3(-3)+1, 3(-2)+1, 3(-1)+1, 3(0)+1, 3(1)+1, 3(2)+1} = {-8, -5, -2, 1, 4, 7}<br>
+                Therefore, n(B) = 6</p>
+                <p>A ∩ B = {1, 4}<br>
+                Therefore, n(A ∩ B) = 2</p>
+                <p>B - A (Elements in B but not in A) = {-8, -5, -2, 7}<br>
+                Therefore, n(B - A) = 4</p>
+                <p><strong>To Show:</strong> n(B-A) = n(B) - n(A∩B)<br>
+                LHS = n(B - A) = 4<br>
+                RHS = n(B) – n(A ∩ B) = 6 – 2 = 4<br>
+                Since LHS = RHS, it is shown.</p>
+            </div>
+
+            <p class="question">4. If A={x:x= log n, n=10ᵐ, m&lt;6, m∈N} and B={x: -5&lt;x&lt;5, x∈Z} then represent sets A and B in a Venn diagram and write A∩B, A-B and B-A.</p>
+            <div class="answer">
+                <p><strong>Solution:</strong></p>
+                <p>Given,<br>
+                A = {x:x= log n, n=10ᵐ, m&lt;6, m∈N}<br>
+                Since x = log₁₀(n) and n = 10ᵐ, we have x = log₁₀(10ᵐ) = m.<br>
+                Given m < 6 and m ∈ N (Natural numbers), the values for m are 1, 2, 3, 4, 5.<br>
+                So, A = {1, 2, 3, 4, 5}</p>
+                <p>B = {x : -5 < x < 5, x ∈ Z} (Integers between -5 and 5)<br>
+                So, B = {-4, -3, -2, -1, 0, 1, 2, 3, 4}</p>
+                <p><strong>Results:</strong><br>
+                A ∩ B = {1, 2, 3, 4}<br>
+                A - B = {5}<br>
+                B - A = {-4, -3, -2, -1, 0}</p>
+                <p><strong>Venn Diagram Representation:</strong><br>
+                - Draw two overlapping circles, labeled A and B.<br>
+                - In the overlapping region (A ∩ B), write the elements: 1, 2, 3, 4.<br>
+                - In the part of circle A that does not overlap (A - B), write the element: 5.<br>
+                - In the part of circle B that does not overlap (B - A), write the elements: -4, -3, -2, -1, 0.</p>
+            </div>
+
+            <p class="question">5. If P={x: x is a composite number, x≤15} and Q={x:x=3n, n<10, n∈Z} then represent sets P and Q in a Venn diagram and write P∩Q, P-Q and Q-P.</p>
+            <div class="answer">
+                <p><strong>Solution:</strong></p>
+                 <p><em>(Note: Assuming 'n∈Z' is a typo and should be 'n∈N' for a finite set Q)</em></p>
+                <p>Given,<br>
+                P = {x : x is a composite number, x ≤ 15}<br>
+                (Composite numbers are non-prime numbers greater than 1).<br>
+                P = {4, 6, 8, 9, 10, 12, 14, 15}</p>
+                <p>Q = {x : x = 3n, n < 10, n ∈ N}<br>
+                The values for n are 1, 2, 3, 4, 5, 6, 7, 8, 9.<br>
+                Q = {3, 6, 9, 12, 15, 18, 21, 24, 27}</p>
+                <p><strong>Results:</strong><br>
+                P ∩ Q = {6, 9, 12, 15}<br>
+                P - Q = {4, 8, 10, 14}<br>
+                Q - P = {3, 18, 21, 24, 27}</p>
+                <p><strong>Venn Diagram Representation:</strong><br>
+                - Draw two overlapping circles, labeled P and Q.<br>
+                - In the overlapping region (P ∩ Q), write the elements: 6, 9, 12, 15.<br>
+                - In the part of circle P that does not overlap (P - Q), write the elements: 4, 8, 10, 14.<br>
+                - In the part of circle Q that does not overlap (Q - P), write the elements: 3, 18, 21, 24, 27.</p>
+            </div>
+
+            <p class="question">6. From the Venn diagram given below, write the sets A and B and verify: n(A∩B) = n(A∪B) – n(A–B) – n(B–A)</p>
+            <div class="answer">
+                <p><strong>Solution:</strong></p>
+                <p>From the given Venn diagram:<br>
+                The elements in A only are (A - B) = {3, 6, 12, 24}. So, n(A - B) = 4.<br>
+                The elements in B only are (B - A) = {7, 8}. So, n(B - A) = 2.<br>
+                The elements in both A and B are (A ∩ B) = {1, 2, 4}. So, n(A ∩ B) = 3.</p>
+                <p><strong>Sets A and B:</strong><br>
+                A = (A - B) ∪ (A ∩ B) = {3, 6, 12, 24} ∪ {1, 2, 4} = {1, 2, 3, 4, 6, 12, 24}<br>
+                B = (B - A) ∪ (A ∩ B) = {7, 8} ∪ {1, 2, 4} = {1, 2, 4, 7, 8}</p>
+                <p>The union of A and B is A ∪ B = {1, 2, 3, 4, 6, 7, 8, 12, 24}. So, n(A ∪ B) = 9.</p>
+                <p><strong>Verification:</strong><br>
+                Formula to verify: n(A∩B) = n(A∪B) – n(A–B) – n(B–A)<br>
+                LHS = n(A ∩ B) = 3<br>
+                RHS = n(A ∪ B) – n(A – B) – n(B – A) = 9 - 4 - 2 = 3<br>
+                Since LHS = RHS, the relation is verified.</p>
+            </div>
+        </div>
+
+        <div id="content-te" class="content">
+            <p class="question">1. A= {x:x అనేది 12 యొక్క కారణాంకం} మరియు B= {x: x అనేది 30 యొక్క కారణాంకం} అయితే, n(A∪B) = n(A)+n(B)-n(A∩B) అనే సంబంధాన్ని సరిచూడండి.</p>
+            <div class="answer">
+                <p><strong>సాధన:</strong></p>
+                <p>ఇచ్చినవి,<br>
+                A = {x : x అనేది 12 యొక్క కారణాంకం} = {1, 2, 3, 4, 6, 12}<br>
+                కావున, n(A) = 6</p>
+                <p>B = {x : x అనేది 30 యొక్క కారణాంకం} = {1, 2, 3, 5, 6, 10, 15, 30}<br>
+                కావున, n(B) = 8</p>
+                <p>A ∩ B = {1, 2, 3, 6}<br>
+                కావున, n(A ∩ B) = 4</p>
+                <p>A ∪ B = {1, 2, 3, 4, 5, 6, 10, 12, 15, 30}<br>
+                కావున, n(A ∪ B) = 10</p>
+                <p><strong>సరిచూడటం:</strong><br>
+                సరిచూడవలసిన సంబంధం n(A∪B) = n(A) + n(B) - n(A∩B).<br>
+                LHS = n(A ∪ B) = 10<br>
+                RHS = n(A) + n(B) – n(A ∩ B) = 6 + 8 – 4 = 14 - 4 = 10<br>
+                LHS = RHS కాబట్టి, సంబంధం సరిచూడబడింది.</p>
+            </div>
+
+            <p class="question">2. A= {x:x అనేది 4 యొక్క గుణిజం, x≤50}, మరియు B={x:x=6n, n<10, n∈Z}, అయితే, n(A-B) = n(A)-n(A∩B) అని చూపండి.</p>
+            <div class="answer">
+                <p><strong>సాధన:</strong></p>
+                <p><em>(గమనిక: ప్రశ్నలో 'n∈Z' అనేది పరిమిత సమితి B కొరకు 'n∈N' అని తప్పుగా ఇవ్వబడింది అని భావించబడింది)</em></p>
+                <p>ఇచ్చినవి,<br>
+                A = {x:x అనేది 4 యొక్క గుణిజం, x ≤ 50} = {4, 8, 12, 16, 20, 24, 28, 32, 36, 40, 44, 48}<br>
+                కావున, n(A) = 12</p>
+                <p>B = {x : x = 6n, n < 10, n ∈ N} = {6(1), 6(2), ..., 6(9)} = {6, 12, 18, 24, 30, 36, 42, 48, 54}<br>
+                కావున, n(B) = 9</p>
+                <p>A ∩ B (A మరియు B లో ఉమ్మడి మూలకాలు) = {12, 24, 36, 48}<br>
+                కావున, n(A ∩ B) = 4</p>
+                <p>A - B (A లో ఉండి, B లో లేని మూలకాలు) = {4, 8, 16, 20, 28, 32, 40, 44}<br>
+                కావున, n(A - B) = 8</p>
+                <p><strong>చూపవలసినది:</strong> n(A-B) = n(A) - n(A∩B)<br>
+                LHS = n(A - B) = 8<br>
+                RHS = n(A) – n(A ∩ B) = 12 – 4 = 8<br>
+                LHS = RHS కాబట్టి, ఇది చూపబడింది.</p>
+            </div>
+
+            <p class="question">3. A= {x:x=n², -3&lt;n&lt;5, n∈Z} మరియు B= {x:x=3n+1, -3≤n≤2, n∈Z} అయితే, n(B-A) = n(B)-n(A∩B) అని చూపండి.</p>
+            <div class="answer">
+                <p><strong>సాధన:</strong></p>
+                <p>ఇచ్చినవి,<br>
+                A = {x : x = n², -3 < n < 5, n ∈ Z}<br>
+                n యొక్క పూర్ణాంక విలువలు -2, -1, 0, 1, 2, 3, 4.<br>
+                A = {(-2)², (-1)², 0², 1², 2², 3², 4²} = {4, 1, 0, 1, 4, 9, 16}.<br>
+                పునరావృతం కాని మూలకాలు, A = {0, 1, 4, 9, 16}.<br>
+                కావున, n(A) = 5</p>
+                <p>B = {x : x = 3n+1, -3 ≤ n ≤ 2, n ∈ Z}<br>
+                n యొక్క పూర్ణాంక విలువలు -3, -2, -1, 0, 1, 2.<br>
+                B = {3(-3)+1, 3(-2)+1, 3(-1)+1, 3(0)+1, 3(1)+1, 3(2)+1} = {-8, -5, -2, 1, 4, 7}<br>
+                కావున, n(B) = 6</p>
+                <p>A ∩ B = {1, 4}<br>
+                కావున, n(A ∩ B) = 2</p>
+                <p>B - A (B లో ఉండి, A లో లేని మూలకాలు) = {-8, -5, -2, 7}<br>
+                కావున, n(B - A) = 4</p>
+                <p><strong>చూపవలసినది:</strong> n(B-A) = n(B) - n(A∩B)<br>
+                LHS = n(B - A) = 4<br>
+                RHS = n(B) – n(A ∩ B) = 6 – 2 = 4<br>
+                LHS = RHS కాబట్టి, ఇది చూపబడింది.</p>
+            </div>
+
+            <p class="question">4. A={x:x= log n, n=10ᵐ, m&lt;6, m∈N} మరియు B={x: -5&lt;x&lt;5, x∈Z} అయితే, సమితులు A మరియు B లను వెన్ చిత్రంలో చూపి, A∩B, A-B మరియు B-A లను వ్రాయండి.</p>
+            <div class="answer">
+                <p><strong>సాధన:</strong></p>
+                <p>ఇచ్చినవి,<br>
+                A = {x:x= log n, n=10ᵐ, m&lt;6, m∈N}<br>
+                x = log₁₀(n) మరియు n = 10ᵐ కాబట్టి, x = log₁₀(10ᵐ) = m.<br>
+                m < 6 మరియు m ∈ N (సహజ సంఖ్యలు) కాబట్టి, m యొక్క విలువలు 1, 2, 3, 4, 5.<br>
+                కావున, A = {1, 2, 3, 4, 5}</p>
+                <p>B = {x : -5 < x < 5, x ∈ Z} (-5 మరియు 5 మధ్య ఉన్న పూర్ణాంకాలు)<br>
+                కావున, B = {-4, -3, -2, -1, 0, 1, 2, 3, 4}</p>
+                <p><strong>ఫలితాలు:</strong><br>
+                A ∩ B = {1, 2, 3, 4}<br>
+                A - B = {5}<br>
+                B - A = {-4, -3, -2, -1, 0}</p>
+                <p><strong>వెన్ చిత్రం ప్రదర్శన:</strong><br>
+                - A మరియు B అని పేరు పెట్టిన రెండు ఖండించుకునే వృత్తాలను గీయండి.<br>
+                - ఖండన ప్రాంతంలో (A ∩ B), మూలకాలను వ్రాయండి: 1, 2, 3, 4.<br>
+                - A వృత్తంలో ఖండించని భాగంలో (A - B), మూలకాన్ని వ్రాయండి: 5.<br>
+                - B వృత్తంలో ఖండించని భాగంలో (B - A), మూలకాలను వ్రాయండి: -4, -3, -2, -1, 0.</p>
+            </div>
+
+            <p class="question">5. P={x: x ఒక సంయుక్త సంఖ్య, x≤15} మరియు Q={x:x=3n, n<10, n∈Z} అయితే, సమితులు P మరియు Q లను వెన్ చిత్రంలో చూపి, P∩Q, P-Q మరియు Q-P లను వ్రాయండి.</p>
+            <div class="answer">
+                <p><strong>సాధన:</strong></p>
+                <p><em>(గమనిక: ప్రశ్నలో 'n∈Z' అనేది పరిమిత సమితి Q కొరకు 'n∈N' అని తప్పుగా ఇవ్వబడింది అని భావించబడింది)</em></p>
+                <p>ఇచ్చినవి,<br>
+                P = {x : x ఒక సంయుక్త సంఖ్య, x ≤ 15}<br>
+                (సంయుక్త సంఖ్యలు 1 కంటే పెద్ద ప్రధాన సంఖ్యలు కానివి).<br>
+                P = {4, 6, 8, 9, 10, 12, 14, 15}</p>
+                <p>Q = {x : x = 3n, n < 10, n ∈ N}<br>
+                n యొక్క విలువలు 1, 2, 3, 4, 5, 6, 7, 8, 9.<br>
+                Q = {3, 6, 9, 12, 15, 18, 21, 24, 27}</p>
+                <p><strong>ఫలితాలు:</strong><br>
+                P ∩ Q = {6, 9, 12, 15}<br>
+                P - Q = {4, 8, 10, 14}<br>
+                Q - P = {3, 18, 21, 24, 27}</p>
+                <p><strong>వెన్ చిత్రం ప్రదర్శన:</strong><br>
+                - P మరియు Q అని పేరు పెట్టిన రెండు ఖండించుకునే వృత్తాలను గీయండి.<br>
+                - ఖండన ప్రాంతంలో (P ∩ Q), మూలకాలను వ్రాయండి: 6, 9, 12, 15.<br>
+                - P వృత్తంలో ఖండించని భాగంలో (P - Q), మూలకాలను వ్రాయండి: 4, 8, 10, 14.<br>
+                - Q వృత్తంలో ఖండించని భాగంలో (Q - P), మూలకాలను వ్రాయండి: 3, 18, 21, 24, 27.</p>
+            </div>
+
+            <p class="question">6. క్రింద ఇవ్వబడిన వెన్ చిత్రం నుండి, సమితులు A మరియు B లను వ్రాసి, n(A∩B) = n(A∪B) – n(A–B) – n(B–A) ను సరిచూడండి.</p>
+            <div class="answer">
+                <p><strong>సాధన:</strong></p>
+                <p>ఇచ్చిన వెన్ చిత్రం నుండి:<br>
+                A లో మాత్రమే ఉన్న మూలకాలు (A - B) = {3, 6, 12, 24}. కాబట్టి, n(A - B) = 4.<br>
+                B లో మాత్రమే ఉన్న మూలకాలు (B - A) = {7, 8}. కాబట్టి, n(B - A) = 2.<br>
+                A మరియు B రెండింటిలో ఉన్న మూలకాలు (A ∩ B) = {1, 2, 4}. కాబట్టి, n(A ∩ B) = 3.</p>
+                <p><strong>సమితులు A మరియు B:</strong><br>
+                A = (A - B) ∪ (A ∩ B) = {3, 6, 12, 24} ∪ {1, 2, 4} = {1, 2, 3, 4, 6, 12, 24}<br>
+                B = (B - A) ∪ (A ∩ B) = {7, 8} ∪ {1, 2, 4} = {1, 2, 4, 7, 8}</p>
+                <p>A మరియు B ల సమ్మేళనం A ∪ B = {1, 2, 3, 4, 6, 7, 8, 12, 24}. కాబట్టి, n(A ∪ B) = 9.</p>
+                <p><strong>సరిచూడటం:</strong><br>
+                సరిచూడవలసిన సూత్రం: n(A∩B) = n(A∪B) – n(A–B) – n(B–A)<br>
+                LHS = n(A ∩ B) = 3<br>
+                RHS = n(A ∪ B) – n(A – B) – n(B – A) = 9 - 4 - 2 = 3<br>
+                LHS = RHS కాబట్టి, సంబంధం సరిచూడబడింది.</p>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        Prepared by A MUNINDER RAJU GHM, ZPHS Chincholi B, Nirmal Dist, Telangana
+    </footer>
+
+    <script>
+        function switchLanguage(lang) {
+            // Hide all content divs
+            document.getElementById('content-en').classList.remove('active');
+            document.getElementById('content-te').classList.remove('active');
+            
+            // Deactivate all buttons
+            document.getElementById('btn-en').classList.remove('active');
+            document.getElementById('btn-te').classList.remove('active');
+            
+            // Show the selected language content and activate its button
+            document.getElementById('content-' + lang).classList.add('active');
+            document.getElementById('btn-' + lang).classList.add('active');
+        }
+    </script>
+
+</body>
+</html>
